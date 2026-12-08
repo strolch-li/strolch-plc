@@ -27,9 +27,9 @@ import li.strolch.plc.model.PlcAddress;
 import li.strolch.plc.model.PlcState;
 import li.strolch.privilege.model.Certificate;
 import li.strolch.testbase.runtime.RuntimeMock;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,7 +38,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import static li.strolch.plc.model.PlcConstants.PARAM_VALUE;
 import static li.strolch.plc.model.PlcConstants.TYPE_PLC_ADDRESS;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PlcHandlerTest {
 
@@ -48,14 +48,14 @@ public class PlcHandlerTest {
 	private static RuntimeMock runtimeMock;
 	private static Certificate cert;
 
-	@BeforeClass
+	@BeforeAll
 	public static void beforeClass() {
 		runtimeMock = new RuntimeMock().mockRuntime(TARGET_PATH, SRC_RUNTIME);
 		runtimeMock.startContainer();
 		cert = runtimeMock.loginAdmin();
 	}
 
-	@AfterClass
+	@AfterAll
 	public static void afterClass() throws InterruptedException {
 		if (cert != null)
 			runtimeMock.logout(cert);

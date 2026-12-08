@@ -20,8 +20,8 @@ import li.strolch.model.StrolchValueType;
 import li.strolch.plc.model.ConnectionState;
 import li.strolch.plc.model.PlcAddress;
 import li.strolch.plc.model.PlcAddressType;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,8 +33,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PlcTest {
 
@@ -49,7 +49,7 @@ public class PlcTest {
 	private static PlcAddress positionOff;
 	private static PlcAddress positionOccupied;
 
-	@BeforeClass
+	@BeforeAll
 	public static void beforeClass() {
 
 		// plc
